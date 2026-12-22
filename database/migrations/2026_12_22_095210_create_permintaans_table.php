@@ -12,9 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('permintaans', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+    $table->id();
+    $table->string('kode')->unique();
+    $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+    $table->foreignId('ruang_id')->constrained('ruangs')->cascadeOnDelete();
+    $table->string('catatan', 200);
+    $table->enum('status', ['menunggu', 'disetujui', 'ditolak'])->default('menunggu');
+    $table->string('catatan_admin', 200)->nullable();
+    $table->timestamps();
+});
     }
 
     /**

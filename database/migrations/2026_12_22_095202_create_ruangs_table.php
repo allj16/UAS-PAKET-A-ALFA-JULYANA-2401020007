@@ -12,9 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('ruangs', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+    $table->id();
+    $table->string('kode')->unique();
+    $table->string('nama');
+    $table->timestamps();
+});
     }
 
     /**
